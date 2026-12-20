@@ -6,7 +6,9 @@ Reusable scripts adapted from undergraduate bioinformatics coursework. The examp
 |---|---|---|
 | [Full-length 16S HiFi](microbiome/hifi16s.sh) | Sample manifest and CCS FASTQ files | Cutadapt, DADA2, SILVA BLAST consensus, taxonomic bar plots, alpha and beta diversity, ANCOM-BC |
 | [V3–V4 amplicon profiling](microbiome/v3v4_asv.sh) | Illumina paired-end FASTQ manifest | Primer trimming, quality summary, ASV table, representative sequences and denoising report |
+| [Bulk RNA-seq preprocessing](transcriptomics/bulk_fastq_to_counts.sh) | Paired FASTQ, reference FASTA, GTF and adapters | Trimmomatic, HISAT2, samtools and featureCounts |
 | [Bulk RNA-seq counts](transcriptomics/bulk_counts.R) | Raw gene count matrix or featureCounts output | DESeq2 sample QC, edgeR differential expression and gene lists |
+| [Enrichment dot plot](transcriptomics/enrichment_dotplot.R) | DAVID functional annotation chart | GO or KEGG term visualization with ggplot2 |
 | [Single-cell RNA-seq](transcriptomics/seurat_10x.R) | 10x gene expression matrix with gene symbols | QC, cell-cycle scoring, SCTransform, UMAP at two resolutions, cluster markers and cell counts |
 
 ## Full-length 16S HiFi
@@ -35,6 +37,8 @@ bash microbiome/v3v4_asv.sh denoise 230 220
 The truncation lengths above come from the coursework example. Inspect the quality report and retained R1/R2 overlap before using them with new data.
 
 ## Transcriptomics
+
+See the [transcriptomics workflow guide](transcriptomics/README.md) for paired FASTQ preprocessing, DAVID dot plots, and the ClueGO workflow.
 
 Run the R scripts from an R environment containing their dependencies. The bulk workflow uses DESeq2, edgeR, pheatmap, RColorBrewer and ggplot2. The single-cell workflow uses Seurat, dplyr, stringr, ggplot2 and patchwork. Gene symbol mapping for bulk analysis can use AnnotationDbi and the matching organism annotation package.
 
