@@ -25,6 +25,8 @@ bash microbiome/hifi16s.sh tree
 
 Taxonomy uses `DB/silva-144-99-seqs.qza` and `DB/silva-144-99-tax.qza` by default. Supply matching artifacts with `SILVA_SEQS` and `SILVA_TAX` to change the release or location. Optionally set `SILVA_BLASTDB` to the matching indexed BLAST artifact. Inspect `HIFI_table_final_summary.qzv` for sample depths and choose an appropriate maximum depth for `rarefaction` and sampling depth for `diversity`. Use `bash microbiome/hifi16s.sh --help` for stage arguments. Use `RUN_PREFIX` consistently across stages for an additional run.
 
+See the [full-length 16S HiFi coursework outputs](examples/microbiome/README.md) for taxonomic composition, Bray–Curtis PCoA, Shannon diversity, and DADA2 statistics.
+
 ## V3–V4 paired-end amplicons
 
 The manifest has three tab-separated columns named `sample-id`, `forward-absolute-filepath`, and `reverse-absolute-filepath`.
